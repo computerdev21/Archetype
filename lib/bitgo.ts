@@ -14,7 +14,6 @@ function canUseRuntimeRequire(): boolean {
   // In some Next runtimes (or after bundling), `require` won't exist.
   // If that's the case, we should treat BitGo as unavailable and remain in demo.
   try {
-    // eslint-disable-next-line no-new-func
     const req = new Function('return typeof require === "function" ? require : null')();
     return typeof req === 'function';
   } catch {

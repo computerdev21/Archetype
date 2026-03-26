@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from 'next/server';
 import OpenAI from 'openai';
 
@@ -97,7 +98,7 @@ strategy=${JSON.stringify(strategy ?? {})}
       }
       throw e;
     }
-  } catch (err: any) {
+  } catch {
     return NextResponse.json({ ok: true, reply: fallbackReply('Can you summarize my next move?', undefined) });
   }
 }
