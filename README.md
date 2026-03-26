@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Archetype
 
-## Getting Started
+**Archetype** is a wallet‑aware investment strategist and chat copilot. It connects to a BitGo wallet, runs a short behavioral profile, and generates a personalized allocation plan, buy list, and next moves—then lets users chat *only* within that plan.
 
-First, run the development server:
+## Why it exists
+Custody platforms are secure, but users still struggle to turn holdings into clear, actionable strategy. Generic AI isn’t compliance‑friendly or portfolio‑aware. Archetype bridges that gap with wallet‑constrained guidance.
 
+## Key capabilities
+- **Wallet context** from BitGo (live or seeded demo)
+- **Behavioral profiling** in 4 prompts
+- **Explainable strategy output** (allocation + reasoning)
+- **Concrete buy list** (always actionable)
+- **Constrained strategist chat** (only about this wallet + plan)
+- **Demo‑safe fallbacks** when APIs aren’t available
+
+## Demo flow (60 seconds)
+1. Load wallet snapshot (BitGo or seeded)
+2. Answer the 4‑prompt profile
+3. Generate strategy (allocation + buy list + next moves)
+4. Ask the strategist chat a follow‑up question
+
+## Tech stack
+- Next.js App Router (TypeScript)
+- Tailwind CSS
+- OpenAI SDK (optional)
+- BitGo SDK (runtime‑loaded; demo‑safe)
+
+## Local setup
+### Requirements
+- Node.js **>= 20.9**
+- npm
+
+### Install + run
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
+Copy `.env.example` to `.env.local` and fill what you need.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.example .env.local
+```
 
-## Learn More
+### BitGo (optional)
+```bash
+BITGO_ACCESS_TOKEN=
+BITGO_ENV=test
+BITGO_COIN=teth
+BITGO_WALLET_ID=
+BITGO_DEMO_MODE=false
+```
 
-To learn more about Next.js, take a look at the following resources:
+### OpenAI (optional)
+```bash
+OPENAI_API_KEY=
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> If OpenAI or BitGo are not configured, Archetype falls back to a seeded wallet and a deterministic strategy so the demo still works end‑to‑end.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Troubleshooting
+- **OpenAI 429 / quota exceeded** → the app falls back to a deterministic strategy + chat response.
+- **BitGo SDK errors** → the app falls back to a seeded wallet (by design).
+- **Node version error** → use Node 23 (or any >= 20.9).
 
-## Deploy on Vercel
+## Project structure
+```
+app/                 Next.js pages + API routes
+components/          UI components
+lib/                 BitGo + strategist logic
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT
